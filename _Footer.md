@@ -1,4 +1,5 @@
 ![MQ2-graph-from-the-datasheet](https://github.com/abcdaaaaaaaaa/MQSpaceData.h/assets/108553778/40e275fc-f5f8-4f58-8cd1-bb8cf4080943)
+
 ppm = pow(10, ((log10(ratio)-b)/m));
 ratio = RS / R0 
 RS = ((Rload/(analogRead(pin)*(1/ADC_RESULATION)))-(_Rload))
