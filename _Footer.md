@@ -1,3 +1,19 @@
-This library reads MQ sensors datasheet [MQ-2 , MQ-3 , MQ-4, MQ-5, MQ-6, MQ7, MQ-8 MQ-9, MQ-131, MQ-135, MQ-136, MQ- 303A, MQ-309A, MQ-other] can do analog reading of datasheet reading, offers you ready calibration values (for soldered model) ​​besides the environment where you can calibrate your gas sensors, unlike other libraries. Also, without installing any sensor, how many k resistors would you want to use if you had only sensor and what value would it be if your sensor had an analog reading of 0-100? You can calibrate by answering the question. Also There is separate support for External Gas sensors. It calculates a and b (x, x0, y, y0) values ​​for you. (and Also Allows calculating a and b values ​​without using a sensor, calculating percent caliber (different method) with python language) It also shows you the percentage of the environment while calibrating your external sensor to the environment. Then You can start data-based AI projects with the matplotlib library and create a reference line with scatter plot graphics from the data you save in the csv file (included in the datascience file). You can also use this feature to see the sensor percentage. It also supports (Radioactivity) Geiger Counter models, apart from Gas Sensors, and calculates usv/hr, Avg , sdCPM and CPM count values ​​at (your custom defined like 30) second intervals.      
-           -------------------------------------------------------- DATA SCIENCE --------------------------------------------------------          
-With built-in data export to CSV files, you can easily visualize sensor data and create reference lines for data-based AI projects using the Matplotlib library (with python language)
+![MQ2-graph-from-the-datasheet](https://github.com/abcdaaaaaaaaa/MQSpaceData.h/assets/108553778/40e275fc-f5f8-4f58-8cd1-bb8cf4080943)
+ppm = pow(10, ((log10(ratio)-b)/m));
+ratio = RS / R0 
+RS = ((Rload/(analogRead(pin)*(1/ADC_RESULATION)))-(_Rload))
+Rload = kΩ
+R0 = kalibre edilen değerdir
+1) loga(b) = x -> a^x=b, x benim sonucumu verir: log10(100) = 2 -> 10^2=100 
+2) pow(a,b) = a^b -> pow(2,3) = 2^3 = 2x2x2 = 8
+3) log(y) = m*log(x) + b 
+Şimdi yukarıdaki denkleme göre bizden grafiğin eğiminden en orta (x,y) noktası istenmektedir
+AverageY ve x/2 noktalarımız her zaman bize en orta noktayı verecektir
+log(AverageY) = m*log(x/2) + b
+-b = m*log(x/2) – log(AverageY)
+b = log10(AverageY) - m*log(x/2)
+m = slope of the line
+b = intersection point
+Artık Son denklemimizi bu şekilde belirleyebiliriz:
+m = log10(y/y0) / log10(x/x0)
+b = log10(AverageY) - m * log10((x+x0)/2)
