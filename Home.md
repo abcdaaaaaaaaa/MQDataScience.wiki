@@ -1,1 +1,1 @@
-This library provides pre-set sensor calibration for soldered model, including [MQ-2, MQ-3, MQ-4, MQ-5, MQ-6, MQ-7, MQ-8, MQ-9, MQ-131, MQ-135, MQ-136, MQ-303A, MQ-309A]. It also supports Geiger Counters for Radioactive analysis It seamlessly integrates with Matplotlib for data visualization and facilitates data science applications.
+MQSpaceData
